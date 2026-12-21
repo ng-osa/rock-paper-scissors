@@ -47,23 +47,29 @@ function playGame() {
     }
   }
 
+  function showScore() {
+    if (humanScore > computerScore) {
+      console.log("You won the game :) !");
+      console.log(`You: ${humanScore}`);
+      console.log(`Computer: ${computerScore}`);
+    } else if (computerScore > humanScore) {
+      console.log("Sorry, you lost :(")
+      console.log(`Computer: ${computerScore}`);
+      console.log(`You: ${humanScore}`);
+    } else {
+      console.log("Wow! You managed to draw :0");
+      console.log(`You: ${humanScore}`);
+      console.log(`Computer: ${computerScore}`);
+    }
+  }
+
   playRound();
   playRound();
   playRound();
   playRound();
   playRound();
 
-  if (humanScore > computerScore) {
-    console.log("You won the game :) !");
-    console.log(`You: ${humanScore}`);
-    console.log(`Computer: ${computerScore}`);
-  } else if (computerScore > humanScore) {
-    console.log("Sorry, you lost :(")
-    console.log(`Computer: ${computerScore}`);
-    console.log(`You: ${humanScore}`);
-  } else {
-    console.log("Wow! You managed to draw :0")
-  }
+  showScore();
 }
 
 playGame();
