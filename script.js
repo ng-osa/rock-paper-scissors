@@ -7,4 +7,10 @@ function getComputerChoice() {
   } else {
     computerChoice = "scissors";
   }
+  return computerChoice;
+}
+
+function getHumanChoice() {
+  let humanChoice = prompt("Enter your choice:");
+  return humanChoice;
 }
