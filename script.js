@@ -3,17 +3,23 @@ const paper = document.querySelector("#paper");
 const scissors = document.querySelector("#scissors");
 const results = document.querySelector("#results");
 
-// Create divs and p's to show the result of each round and the current score.
+// Create elements to show the result of each round, the current score and
+//  winner.
 const currentRound = document.createElement("div");
 currentRound.id = "current";
 
 const currentScore = document.createElement("div");
 currentScore.id = "score";
 
+const gameWinner = document.createElement("h2");
+
 const roundResult = document.createElement("p");
 
 const humScore = document.createElement("p");
 const compScore = document.createElement("p");
+
+// Button for playing again.
+const newBtn = document.createElement("button");
 
 function getComputerChoice() {
   let computerChoice = Math.floor(Math.random() * 3) + 1;
@@ -68,10 +74,10 @@ function playGame() {
   }
 
   function showScore() {
-    humScore.textContent = `You: ${humanScore}`;
+    humScore.textContent = `Your score: ${humanScore}`;
     currentScore.appendChild(humScore);
     
-    compScore.textContent = `Computer: ${computerScore}`;
+    compScore.textContent = `Computer score: ${computerScore}`;
     currentScore.appendChild(compScore);
 
     results.appendChild(currentScore);
@@ -79,27 +85,32 @@ function playGame() {
 
   function showWinner() {
 
-    const gameScore = document.createElement("h2");
-
     if (humanScore >= 5 && computerScore < 5) {
-      gameScore.textContent = "You won the game! :)";
+      gameWinner.textContent = "You won the game! :)";
 
-      results.appendChild(gameScore);
+      results.appendChild(gameWinner);
       
       // Disable the buttons after annoucing winner
       rock.disabled = true;
       paper.disabled = true;
       scissors.disabled = true;
+      newButton();
 
     } else if (computerScore >= 5 && humanScore < 5) {
-      gameScore.textContent = "The computer won the game!";
+      gameWinner.textContent = "The computer won the game!";
       
-      results.appendChild(gameScore);
+      results.appendChild(gameWinner);
 
       rock.disabled = true;
       paper.disabled = true;
       scissors.disabled = true;
+      newButton();
     }
+  }
+
+  function newButton() {
+    newBtn.textContent = "Play again";
+    results.appendChild(newBtn);
   }
 
   rock.addEventListener("click", () => {
@@ -110,6 +121,21 @@ function playGame() {
   });
   scissors.addEventListener("click", () => {
     playRound("scissors");
+  });
+
+
+  newBtn.addEventListener("click", () => {
+    humanScore = 0;
+    computerScore = 0;
+
+    rock.disabled = false;
+    paper.disabled = false;
+    scissors.disabled = false;
+
+    results.removeChild(gameWinner);
+    results.removeChild(currentRound);
+    results.removeChild(currentScore);
+    results.removeChild(newBtn);
   });
 }
 
