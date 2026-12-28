@@ -1,3 +1,7 @@
+const rock = document.querySelector("#rock");
+const paper = document.querySelector("#paper");
+const scissors = document.querySelector("#scissors");
+
 function getComputerChoice() {
   let computerChoice = Math.floor(Math.random() * 3) + 1;
   if (computerChoice === 1) {
@@ -10,18 +14,12 @@ function getComputerChoice() {
   return computerChoice;
 }
 
-function getHumanChoice() {
-  let humanChoice = prompt("Enter your choice:");
-  return humanChoice.toLowerCase();
-}
-
 function playGame() {
 
   let humanScore = 0;
   let computerScore = 0;
 
-  function playRound() {
-    let humanSelection = getHumanChoice();
+  function playRound(humanSelection) {
     let computerSelection = getComputerChoice();
 
     if (humanSelection === computerSelection) {
@@ -63,13 +61,15 @@ function playGame() {
     }
   }
 
-  playRound();
-  playRound();
-  playRound();
-  playRound();
-  playRound();
-
-  showScore();
+  rock.addEventListener("click", () => {
+    playRound("rock");
+  });
+  paper.addEventListener("click", () => {
+    playRound("paper");
+  });
+  scissors.addEventListener("click", () => {
+    playRound("scissors");
+  });
 }
 
 playGame();
