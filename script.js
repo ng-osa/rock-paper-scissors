@@ -49,7 +49,7 @@ function playGame() {
 
   function showScore() {
     if (humanScore > computerScore) {
-      console.log("You won the game :) !");
+      console.log("You won the game! :)");
       console.log(`You: ${humanScore}`);
       console.log(`Computer: ${computerScore}`);
     } else if (computerScore > humanScore) {
